@@ -6,14 +6,14 @@
   <title>Anaga N | Portfolio Card</title>
 
   <style>
-    /* ---------- basic reset ---------- */
+    
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    /* only black, white and grey colors are used */
+    
     :root {
       --bg: #e3f3fc;
       --card: #ffffff;
@@ -35,8 +35,6 @@
       align-items: center;
       padding: 20px;
     }
-
-    /* ---------- the card ---------- */
     .card {
       width: 100%;
       max-width: 460px;
@@ -47,8 +45,6 @@
       overflow: hidden;
       padding-bottom: 25px;
     }
-
-    /* ---------- header ---------- */
     .header {
       background: var(--black);
       color: var(--white);
@@ -81,8 +77,6 @@
       font-size: 16px;
       color: #e6f5fd;
     }
-
-    /* ---------- tabs ---------- */
     .tabs {
       display: flex;
       justify-content: center;
@@ -106,8 +100,6 @@
       background: var(--black);
       color: var(--white);
     }
-
-    /* ---------- content sections ---------- */
     .tab-content {
       display: none;
       padding: 20px 28px 0;
@@ -144,8 +136,6 @@
     .info-list b {
       color: var(--text);
     }
-
-    /* ---------- skills ---------- */
     .skill {
       margin-bottom: 16px;
     }
@@ -167,12 +157,10 @@
 
     .fill {
       height: 100%;
-      width: 0;               /* JS sets the real width */
+      width: 0;              
       border-radius: 10px;
       background: var(--black);
     }
-
-    /* ---------- projects ---------- */
     .project {
       background: var(--light);
       padding: 14px 16px;
@@ -190,8 +178,6 @@
     .project p {
       font-size: 14px;
     }
-
-    /* ---------- contact ---------- */
     .contact-line b {
       color: var(--text);
     }
@@ -238,8 +224,6 @@
       min-height: 18px;
       color: var(--black);
     }
-
-    /* ---------- responsive ---------- */
     @media (max-width: 480px) {
       .header h1 {
         font-size: 24px;
@@ -259,15 +243,12 @@
 <body>
 
   <div class="card">
-
-    <!-- top part with initials and name -->
     <div class="header">
       <div class="avatar">AN</div>
       <h1>Anaga N</h1>
       <p class="role">Web Developer | Problem Solver</p>
     </div>
 
-    <!-- tab buttons -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="about">About</button>
       <button class="tab-btn" data-tab="skills">Skills</button>
@@ -275,8 +256,7 @@
       <button class="tab-btn" data-tab="contact">Contact</button>
     </div>
 
-    <!-- About -->
-    <section id="about" class="tab-content active">
+        <section id="about" class="tab-content active">
       <h2>About Me</h2>
       <p>
         Hi! I am a student who loves building things with code. I enjoy
@@ -289,8 +269,6 @@
         <li><b>Interests:</b> Web Dev, Electronics, Innovation</li>
       </ul>
     </section>
-
-    <!-- Skills -->
     <section id="skills" class="tab-content">
       <h2>My Skills</h2>
 
@@ -314,8 +292,6 @@
         <div class="bar"><div class="fill" data-level="65"></div></div>
       </div>
     </section>
-
-    <!-- Projects -->
     <section id="projects" class="tab-content">
       <h2>My Projects</h2>
 
@@ -334,14 +310,11 @@
         <p>A simple task list that saves your tasks in the browser.</p>
       </div>
     </section>
-
-    <!-- Contact -->
     <section id="contact" class="tab-content">
       <h2>Contact Me</h2>
       <p class="contact-line"><b>Email:</b> anaga@example.com</p>
       <p class="contact-line"><b>Phone:</b> +91 98765 43210</p>
       <p class="contact-line"><b>GitHub:</b> github.com/your-username</p>
-
       <form id="contactForm">
         <input type="text" id="name" placeholder="Your name">
         <input type="email" id="email" placeholder="Your email">
@@ -354,13 +327,12 @@
   </div>
 
   <script>
-    // ---------- 1. tabs ----------
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabContents = document.querySelectorAll(".tab-content");
 
     tabButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        // remove active from everything first
+      
         tabButtons.forEach(function (b) {
           b.classList.remove("active");
         });
@@ -368,24 +340,18 @@
           c.classList.remove("active");
         });
 
-        // then add it to the clicked one
+        
         btn.classList.add("active");
         const target = document.getElementById(btn.dataset.tab);
         target.classList.add("active");
       });
     });
 
-
-    // ---------- 2. skill bars ----------
-    // each bar gets its width from the data-level in the HTML
     const fills = document.querySelectorAll(".fill");
 
     fills.forEach(function (bar) {
       bar.style.width = bar.dataset.level + "%";
     });
-
-
-    // ---------- 3. contact form ----------
     const form = document.getElementById("contactForm");
     const formMsg = document.getElementById("formMsg");
 
@@ -396,7 +362,6 @@
       const email = document.getElementById("email").value.trim();
       const message = document.getElementById("message").value.trim();
 
-      // simple checks
       if (name === "" || email === "" || message === "") {
         formMsg.textContent = "Please fill all the fields!";
         return;
