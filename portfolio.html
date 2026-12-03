@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anaga N | Portfolio Card</title>
+
+  <style>
+    /* ---------- basic reset ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* only black, white and grey colors are used */
+    :root {
+      --bg: #e3f3fc;
+      --card: #ffffff;
+      --text: #12324a;
+      --muted: #4d6b80;
+      --line: #cfe4f1;
+      --black: #1c86c9;   /* sky blue */
+      --white: #ffffff;
+      --light: #eaf6fd;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ---------- the card ---------- */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(28, 134, 201, 0.25);
+      overflow: hidden;
+      padding-bottom: 25px;
+    }
+
+    /* ---------- header ---------- */
+    .header {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 40px 20px 35px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      font-size: 34px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 4px solid #8fcdee;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .role {
+      margin-top: 6px;
+      font-size: 16px;
+      color: #e6f5fd;
+    }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 22px 15px 5px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ---------- content sections ---------- */
+    .tab-content {
+      display: none;
+      padding: 20px 28px 0;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--black);
+    }
+
+    .tab-content p {
+      line-height: 1.6;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .info-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .info-list b {
+      color: var(--text);
+    }
+
+    /* ---------- skills ---------- */
+    .skill {
+      margin-bottom: 16px;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 10px;
+      background: var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;               /* JS sets the real width */
+      border-radius: 10px;
+      background: var(--black);
+    }
+
+    /* ---------- projects ---------- */
+    .project {
+      background: var(--light);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border-left: 5px solid var(--black);
+    }
+
+    .project h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: var(--black);
+    }
+
+    .project p {
+      font-size: 14px;
+    }
+
+    /* ---------- contact ---------- */
+    .contact-line b {
+      color: var(--text);
+    }
+
+    #contactForm {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+      padding: 11px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+    }
+
+    #contactForm input:focus,
+    #contactForm textarea:focus {
+      border-color: var(--black);
+    }
+
+    .send-btn {
+      padding: 12px;
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #formMsg {
+      text-align: center;
+      font-size: 14px;
+      min-height: 18px;
+      color: var(--black);
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .tab-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
+      .tab-content {
+        padding: 20px 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- top part with initials and name -->
+    <div class="header">
+      <div class="avatar">AN</div>
+      <h1>Anaga N</h1>
+      <p class="role">Web Developer | Problem Solver</p>
+    </div>
+
+    <!-- tab buttons -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="about">About</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="projects">Projects</button>
+      <button class="tab-btn" data-tab="contact">Contact</button>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="tab-content active">
+      <h2>About Me</h2>
+      <p>
+        Hi! I am a student who loves building things with code. I enjoy
+        solving problems, learning new tools and turning ideas into
+        working projects.
+      </p>
+      <ul class="info-list">
+        <li><b>Location:</b> Tamil Nadu, India</li>
+        <li><b>Study:</b> Engineering Student</li>
+        <li><b>Interests:</b> Web Dev, Electronics, Innovation</li>
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="tab-content">
+      <h2>My Skills</h2>
+
+      <div class="skill">
+        <div class="skill-top"><span>HTML</span><span>90%</span></div>
+        <div class="bar"><div class="fill" data-level="90"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top"><span>CSS</span><span>80%</span></div>
+        <div class="bar"><div class="fill" data-level="80"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top"><span>JavaScript</span><span>70%</span></div>
+        <div class="bar"><div class="fill" data-level="70"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-top"><span>Python</span><span>65%</span></div>
+        <div class="bar"><div class="fill" data-level="65"></div></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="tab-content">
+      <h2>My Projects</h2>
+
+      <div class="project">
+        <h3>Two-Wheeler Crash Alert</h3>
+        <p>A safety device idea that sends an alert after a crash using 4G with a LoRa backup.</p>
+      </div>
+
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal website made with HTML, CSS and JavaScript.</p>
+      </div>
+
+      <div class="project">
+        <h3>To-Do App</h3>
+        <p>A simple task list that saves your tasks in the browser.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="tab-content">
+      <h2>Contact Me</h2>
+      <p class="contact-line"><b>Email:</b> anaga@example.com</p>
+      <p class="contact-line"><b>Phone:</b> +91 98765 43210</p>
+      <p class="contact-line"><b>GitHub:</b> github.com/your-username</p>
+
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your name">
+        <input type="email" id="email" placeholder="Your email">
+        <textarea id="message" rows="3" placeholder="Your message"></textarea>
+        <button type="submit" class="send-btn">Send Message</button>
+        <p id="formMsg"></p>
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    // ---------- 1. tabs ----------
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        // remove active from everything first
+        tabButtons.forEach(function (b) {
+          b.classList.remove("active");
+        });
+        tabContents.forEach(function (c) {
+          c.classList.remove("active");
+        });
+
+        // then add it to the clicked one
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.tab);
+        target.classList.add("active");
+      });
+    });
+
+
+    // ---------- 2. skill bars ----------
+    // each bar gets its width from the data-level in the HTML
+    const fills = document.querySelectorAll(".fill");
+
+    fills.forEach(function (bar) {
+      bar.style.width = bar.dataset.level + "%";
+    });
+
+
+    // ---------- 3. contact form ----------
+    const form = document.getElementById("contactForm");
+    const formMsg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // stop page from reloading
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // simple checks
+      if (name === "" || email === "" || message === "") {
+        formMsg.textContent = "Please fill all the fields!";
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        formMsg.textContent = "Please enter a valid email.";
+        return;
+      }
+
+      formMsg.textContent = "Thanks " + name + "! Your message was sent.";
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
